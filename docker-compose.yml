@@ -1,0 +1,18 @@
+services:
+  lms-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: lms-app
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
+
+    volumes:
+      - lms_data:/app/instance
+
+volumes:
+  lms_data:
